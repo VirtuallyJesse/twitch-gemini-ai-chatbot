@@ -10,6 +10,7 @@ import { GoogleProvider } from './media/google_provider.js';
 import { TavilySearchProvider } from './ai/tavily_search_provider.js';
 import { Storage } from './utils/storage.js';
 import { ConfigStore, createFactoryDefaults } from './utils/bot_config.js';
+import { normalizeChatModel } from './utils/chat_models.js';
 import { resolveGoogleBackend } from './utils/google_backend.js';
 import { TwitchTransport } from './twitch/twitch_transport.js';
 import { ChatRouter } from './twitch/chat_router.js';
@@ -154,7 +155,7 @@ const helixTools = helixActionSuite.tools;
 
 const aiEngine = new AIEngine({
     googleBackend,
-    modelName: bootConfig.bot_settings?.model_name || env.MODEL_NAME || 'gemini-3.8-flash',
+    modelName: normalizeChatModel(bootConfig.bot_settings?.model_name || env.MODEL_NAME),
     fileContext: bootConfig.system_instructions,
     historyLength: parseInt(bootConfig.bot_settings?.ai_history_length || env.AI_HISTORY_LENGTH, 10) || 10,
     searchGrounding: bootConfig.bot_settings?.search_grounding || env.SEARCH_GROUNDING || 'off',
